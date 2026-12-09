@@ -153,11 +153,12 @@
                                         <asp:ListItem Text="Tier4" Value="Tier4" />
                                     </asp:DropDownList>
                                 </asp:TableCell>
-                                <asp:TableCell>Ordered Item</asp:TableCell>
+                                <asp:TableCell>Item</asp:TableCell>
                                 <asp:TableCell>
                                     <asp:DropDownList ID="ddl_orderedItem" runat="server" AutoPostBack="true" Width="300px" CssClass="form-control" OnSelectedIndexChanged="ddl_orderedItem_SelectedIndexChanged">
                                         <asp:ListItem Text="SIM" Value="SIM" />
                                         <asp:ListItem Text="Phone" Value="Phone" />
+                                        <asp:ListItem Text="Reimbursement" Value="Reimbursement"/>
                                     </asp:DropDownList>
                                 </asp:TableCell>
 
@@ -244,7 +245,7 @@
                     <legend>Smartphone Order Details</legend>
                     <asp:GridView ID="smartphoneOrdersGrid" runat="server" DataKeyNames="Id" AutoGenerateColumns="False" CssClass="table-responsive table-bordered">
                         <Columns>
-                            <asp:BoundField DataField="OrderDate" HeaderText="Order Date" DataFormatString="{0:MM/dd/yyyy}" />
+                            <asp:BoundField DataField="OrderDate" HeaderText="Order/Assignment Date" DataFormatString="{0:MM/dd/yyyy}" />
                             <asp:BoundField DataField="Phone" HeaderText="Phone #" />
                             <asp:BoundField DataField="Tier" HeaderText="Tier" />
                             <asp:BoundField DataField="Item" HeaderText="Item" />
