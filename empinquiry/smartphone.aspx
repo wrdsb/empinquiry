@@ -86,13 +86,25 @@
             padding: 10px;
             border-radius: 4px;
         }
+
+        .compact-grid th,
+        .compact-grid td {
+            font-size: 12.5px; /* Adjust to 11px or 12.5px as needed */
+            padding: 6px 8px; /* Optional: slightly tighter cell padding to match smaller text */
+            vertical-align: middle;
+        }
+
+        /* Keep the muted Added/Modified text slightly smaller than the main row text */
+        .compact-grid .small {
+            font-size: 11.5px;
+        }
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container">
         <div class="row">
             <div class="col-md-12">
-                <div style="background-color: aliceblue; border: 1px dotted lightskyblue; color: dimgrey; padding: 10px; border-radius: 4px; font-size: large">
+                <div style="background-color: aliceblue; border: 1px dotted lightskyblue; color: dimgrey; padding: 10px; border-radius: 4px; font-size: medium">
                     <asp:Label ID="lblSelectedEmployee"
                         runat="server"
                         Font-Bold="true">                       
@@ -110,16 +122,16 @@
                         <asp:LinkButton ID="linkBtn" runat="server" OnClick="linkBtn_Click" Text="Smartphone Order Form" ToolTip="Click here to Minimize or Maximize Form"></asp:LinkButton>
                     </legend>
 
-                    <asp:Panel ID="panelsmart" BorderStyle="Double" runat="server" DefaultButton="btn_Add" BorderColor="LightGray" CssClass="card card-body mb-4 bg-light">
-                        <div id="div_smartPhoneOrderform" runat="server" class="announcement">
+                    <asp:Panel ID="panelsmart" BorderStyle="None" runat="server" DefaultButton="btn_Add" BorderColor="LightGray" CssClass="card card-body mb-4 bg-light">
+                        <%--<div id="div_smartPhoneOrderform" runat="server" class="announcement">
                             <asp:Label ID="lblFormTitle"
                                 runat="server"
                                 Font-Bold="true"
                                 Text="Please Submit New Smartphone Order">                       
                             </asp:Label>
-                        </div>
+                        </div>--%>
 
-                        <asp:Table runat="server">
+                        <asp:Table runat="server" CssClass="compact-grid ">
 
 
                             <asp:TableRow>
@@ -158,7 +170,7 @@
                                     <asp:DropDownList ID="ddl_orderedItem" runat="server" AutoPostBack="true" Width="300px" CssClass="form-control" OnSelectedIndexChanged="ddl_orderedItem_SelectedIndexChanged">
                                         <asp:ListItem Text="SIM" Value="SIM" />
                                         <asp:ListItem Text="Phone" Value="Phone" />
-                                        <asp:ListItem Text="Reimbursement" Value="Reimbursement"/>
+                                        <asp:ListItem Text="Reimbursement" Value="Reimbursement" />
                                     </asp:DropDownList>
                                 </asp:TableCell>
 
@@ -223,7 +235,7 @@
                                 <asp:TableCell ColumnSpan="2">
                                     <asp:Label ID="lblsubmit"
                                         runat="server"
-                                        Font-Bold="true" ForeColor="CornflowerBlue" Font-Size="Larger" >
+                                        Font-Bold="true" ForeColor="CornflowerBlue" Font-Size="Larger">
                                     </asp:Label>
                                 </asp:TableCell>
                             </asp:TableRow>
@@ -243,7 +255,7 @@
                 <!-- For Grid -->
                 <fieldset id="fd_spDetails" runat="server">
                     <legend>Smartphone Order Details</legend>
-                    <asp:GridView ID="smartphoneOrdersGrid" runat="server" DataKeyNames="Id" AutoGenerateColumns="False" CssClass="table-responsive table-bordered">
+                    <asp:GridView ID="smartphoneOrdersGrid" runat="server" DataKeyNames="Id" AutoGenerateColumns="False" CssClass="table-responsive table-bordered compact-grid">
                         <Columns>
                             <asp:BoundField DataField="OrderDate" HeaderText="Order/Assignment Date" DataFormatString="{0:MM/dd/yyyy}" />
                             <asp:BoundField DataField="Phone" HeaderText="Phone #" />

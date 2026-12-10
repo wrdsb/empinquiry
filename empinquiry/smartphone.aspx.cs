@@ -44,7 +44,7 @@ namespace empinquiry
                 string empName = $"{Session["selectedFirstname"]} {Session["selectedSurname"]}";
                 string status = Session["selectedEmpStatus"].ToString();
                 string job = Session["selectedEmpJob"].ToString();
-                lblSelectedEmployee.Text = $"Selected Employee Id : {empId} | Name : {empName} | {status} | {job} ";
+                lblSelectedEmployee.Text = $"EIN : {empId} | Name : {empName} | Status : {status} | Job : {job} ";
                 //lblinfo.Text = "Please fill out the form below to add a new smartphone order for the selected employee. After submitting, the order will be displayed in the grid below.";
 
                 BindGrid();
@@ -339,8 +339,8 @@ namespace empinquiry
             btn_Add.CssClass = "btn btn-success mb-3";
             hfId.Value = "";
 
-            div_smartPhoneOrderform.Attributes["class"] = "announcement";
-            lblFormTitle.Text = "Please Submit New Smartphone Order";
+            //div_smartPhoneOrderform.Attributes["class"] = "announcement";
+            //lblFormTitle.Text = "Please Submit New Smartphone Order";
 
         }
 
@@ -353,8 +353,8 @@ namespace empinquiry
             smartphoneOrdersGrid.SelectedRowStyle.BackColor = ColorTranslator.FromHtml("#FFF3CD");
             smartphoneOrdersGrid.SelectedRowStyle.Font.Bold = true;
 
-            div_smartPhoneOrderform.Attributes["class"] = "announcement-modify";
-            lblFormTitle.Text = "Please Modify Smartphone Order";
+            //div_smartPhoneOrderform.Attributes["class"] = "announcement-modify";
+            //lblFormTitle.Text = "Please Modify Smartphone Order";
 
             try
             {
