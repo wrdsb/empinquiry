@@ -149,7 +149,7 @@
                                 </asp:TableCell>
                                 <asp:TableCell Width="200px">Phone Number</asp:TableCell>
                                 <asp:TableCell>
-                                    <asp:TextBox ID="tb_phoneNumber" runat="server" Width="300px" CssClass="form-control" ClientIDMode="Static"></asp:TextBox>
+                                    <asp:TextBox ID="tb_phoneNumber" runat="server" Width="300px" TextMode="Number" CssClass="form-control" ClientIDMode="Static"></asp:TextBox>
                                 </asp:TableCell>
 
                             </asp:TableRow>
