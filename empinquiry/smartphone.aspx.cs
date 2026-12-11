@@ -86,7 +86,7 @@ namespace empinquiry
                                                     ELSE 'No'
                                                   END                                       AS BoardPaid
                                                 , FORMAT(next_eligible_date, 'yyyy-MM-dd')  AS EligibleDate
-                                                , form_link                                 AS Forms
+                                                , form_link                                 AS Ticket
                                                 , notes                                     AS Notes
                                                 , Id
                                     FROM        [hd_empinquiry_smartphone]
@@ -131,6 +131,8 @@ namespace empinquiry
         public DateTime? selectedEligibleDateTime { get; set; }
         public string notes { get; set; }
 
+        public string ticketNumber { get; set; }
+
 
         protected void btnAdd_Click(object sender, EventArgs e)
         {
@@ -162,7 +164,9 @@ namespace empinquiry
                 selectedEligibleDateTime = parsedDate2;
             }
 
+            ticketNumber = !string.IsNullOrEmpty(tb_ticketNumber.Text) ? tb_ticketNumber.Text : string.Empty;
             notes = !string.IsNullOrEmpty(tb_notes.Text) ? tb_notes.Text : string.Empty;
+         
             bool update = Convert.ToBoolean(Session["update"]);
 
             // logic to save the collected data to the database
@@ -210,6 +214,7 @@ namespace empinquiry
                                         , rogers_account_created = @RogersAccountCreated
                                         , board_contribution_paid = @BoardContributionPaid
                                         , next_eligible_date = @NextEligibleDate
+                                        , form_link = @ticketNumber
                                         , notes = @Notes
                                 WHERE   Id = @Id";
 
@@ -225,6 +230,7 @@ namespace empinquiry
                         cmd.Parameters.AddWithValue("@RogersAccountCreated", isRogersYesSelected);
                         cmd.Parameters.AddWithValue("@BoardContributionPaid", isBoardYesSelected);
                         cmd.Parameters.AddWithValue("@NextEligibleDate", selectedEligibleDateTime);
+                        cmd.Parameters.AddWithValue("@ticketNumber", ticketNumber);
                         cmd.Parameters.AddWithValue("@Notes", notes);
                         cmd.Parameters.AddWithValue("@Id", hfId.Value);
 
@@ -285,7 +291,7 @@ namespace empinquiry
                         cmd.Parameters.AddWithValue("@RogersAccountCreated", isRogersYesSelected);
                         cmd.Parameters.AddWithValue("@BoardContributionPaid", isBoardYesSelected);
                         cmd.Parameters.AddWithValue("@NextEligibleDate", selectedEligibleDateTime);
-                        cmd.Parameters.AddWithValue("@FormLink", "");
+                        cmd.Parameters.AddWithValue("@FormLink", ticketNumber);
                         cmd.Parameters.AddWithValue("@Notes", notes);
 
                         con.Open();
@@ -327,6 +333,7 @@ namespace empinquiry
             tb_phoneNumber.Text = string.Empty;
             tb_eligibleDate.Text = string.Empty;
             tb_notes.Text = string.Empty;
+            tb_ticketNumber.Text = string.Empty;
 
             ddl_tier.SelectedIndex = 0;
             ddl_orderedItem.SelectedIndex = 0;
@@ -391,6 +398,7 @@ namespace empinquiry
                                     tb_eligibleDate.Text =
                                         Convert.ToDateTime(reader["next_eligible_date"])
                                         .ToString("yyyy-MM-dd");
+                                    tb_ticketNumber.Text = reader["form_link"].ToString();
                                     tb_notes.Text = reader["notes"].ToString();
                                 }
                             }

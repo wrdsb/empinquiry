@@ -205,14 +205,15 @@
                                         });
                                     </script>
                                 </asp:TableCell>
-                                <asp:TableCell>Link Options Form</asp:TableCell>
+                                <asp:TableCell>Ticket #</asp:TableCell>
                                 <asp:TableCell>
-                                    <asp:HyperLink
+                                    <asp:TextBox ID="tb_ticketNumber" Width="300px" runat="server" ClientIDMode="Static" CssClass="form-control"></asp:TextBox>
+                                    <%--<asp:HyperLink
                                         ID="lnkGoogleFolder"
                                         runat="server"
                                         Text="Open Google Folder"
                                         Target="_blank" NavigateUrl="https://drive.google.com/drive/folders/1b0ClP5MY2XEAMFTpOo46LTmtORJ4UXak">
-                                    </asp:HyperLink>
+                                    </asp:HyperLink>--%>
                                 </asp:TableCell>
 
                             </asp:TableRow>
@@ -264,7 +265,7 @@
                             <asp:BoundField DataField="Rogers" HeaderText="Rogers" />
                             <asp:BoundField DataField="BoardPaid" HeaderText="Board Paid" />
                             <asp:BoundField DataField="EligibleDate" HeaderText="Eligible Date" DataFormatString="{0:MM/dd/yyyy}" />
-                            <asp:BoundField DataField="Forms" HeaderText="Forms" />
+                            <asp:BoundField DataField="Ticket" HeaderText="Ticket #" />
                             <asp:BoundField DataField="Notes" HeaderText="Notes" />
 
                             <asp:TemplateField HeaderText="Actions">
