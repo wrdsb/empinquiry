@@ -110,7 +110,7 @@
                         Font-Bold="true">                       
                     </asp:Label>
                 </div>
-                <br />
+               <%-- <br />--%>
                 <%--<div class="announcement">
                     <asp:Label ID="lblinfo"
                         runat="server"
@@ -218,6 +218,17 @@
 
                             </asp:TableRow>
                             <asp:TableRow>
+                                <asp:TableCell Width="200px">Location/School  </asp:TableCell>
+                                <asp:TableCell>
+                                    <asp:TextBox ID="tb_locationSchool" Width="300px" runat="server" ClientIDMode="Static" CssClass="form-control" ></asp:TextBox>
+                                </asp:TableCell>
+                                <asp:TableCell Width="200px">Carrier Display Name</asp:TableCell>
+                                <asp:TableCell>
+                                    <asp:TextBox ID="tb_carrierDisplay" runat="server" Width="300px" CssClass="form-control" ClientIDMode="Static"></asp:TextBox>
+                                </asp:TableCell>
+
+                            </asp:TableRow>
+                            <asp:TableRow>
                                 <asp:TableCell>Notes</asp:TableCell>
                                 <asp:TableCell ColumnSpan="3">
                                     <asp:TextBox ID="tb_notes" runat="server" CssClass="form-control" TextMode="MultiLine"
@@ -244,7 +255,7 @@
                         </asp:Table>
 
                     </asp:Panel>
-                    <br />
+                 <%--   <br />--%>
                 </fieldset>
                 <%-- <div class="announcement">
                     <asp:Label ID="lbllist"
@@ -290,7 +301,7 @@
                         </Columns>
                     </asp:GridView>
                     <asp:HiddenField ID="hfId" runat="server" />
-                    <br />
+                   <%-- <br />--%>
                 </fieldset>
             </div>
         </div>

@@ -123,6 +123,24 @@ namespace empinquiry
         protected global::System.Web.UI.WebControls.TextBox tb_ticketNumber;
 
         /// <summary>
+        /// tb_locationSchool control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox tb_locationSchool;
+
+        /// <summary>
+        /// tb_carrierDisplay control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox tb_carrierDisplay;
+
+        /// <summary>
         /// tb_notes control.
         /// </summary>
         /// <remarks>
