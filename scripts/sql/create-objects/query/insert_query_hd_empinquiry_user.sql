@@ -34,6 +34,11 @@ insert into [hd_empinquiry_user] values('14426','SandhaE',1) -- Sandham, Elaine
 /* Gave access to employee as per Robert's request */
 insert into [hd_empinquiry_user] values('49099','ajiboya', 1) --Amos Ajiboye
 
+/* Ticket # T2612-01130 */
+
+insert into [hd_empinquiry_user] values('43555','LAMR', 1) --Lam, Richmond
+insert into [hd_empinquiry_user] values('37600','GLENDIJ', 1) --Glendinning, Julie
+
 
 
 
