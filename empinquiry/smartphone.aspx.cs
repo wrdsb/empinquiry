@@ -86,10 +86,12 @@ namespace empinquiry
                                                     ELSE 'No'
                                                   END                                       AS BoardPaid
                                                 , FORMAT(next_eligible_date, 'yyyy-MM-dd')  AS EligibleDate
-                                                , form_link                                 AS Ticket
+                                                , ticket_number                             AS Ticket
+                                                , location_school                           AS Loc
+                                                , carrier_display_name                      AS Carrier
                                                 , notes                                     AS Notes
                                                 , Id
-                                    FROM        [hd_empinquiry_smartphone]
+                                    FROM        [hd_empinquiry_smartphone_latest]
                                     WHERE       employee_id = @EmployeeID 
                                     ORDER BY    Id DESC";
 

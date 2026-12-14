@@ -277,6 +277,8 @@
                             <asp:BoundField DataField="BoardPaid" HeaderText="Board Paid" />
                             <asp:BoundField DataField="EligibleDate" HeaderText="Eligible Date" DataFormatString="{0:MM/dd/yyyy}" />
                             <asp:BoundField DataField="Ticket" HeaderText="Ticket #" />
+                            <asp:BoundField DataField="Loc" HeaderText="Location" />
+                            <asp:BoundField DataField="Carrier" HeaderText="Carrier" />
                             <asp:BoundField DataField="Notes" HeaderText="Notes" />
 
                             <asp:TemplateField HeaderText="Actions">
