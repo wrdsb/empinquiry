@@ -132,6 +132,8 @@ namespace empinquiry
         public string notes { get; set; }
 
         public string ticketNumber { get; set; }
+        public string locationSchool { get; set; }
+        public string carrierDisplay { get; set; }
 
 
         protected void btnAdd_Click(object sender, EventArgs e)
@@ -165,6 +167,8 @@ namespace empinquiry
             }
 
             ticketNumber = !string.IsNullOrEmpty(tb_ticketNumber.Text) ? tb_ticketNumber.Text : string.Empty;
+            locationSchool = !string.IsNullOrEmpty(tb_locationSchool.Text) ? tb_locationSchool.Text : string.Empty;
+            carrierDisplay = !string.IsNullOrEmpty(tb_carrierDisplay.Text) ? tb_carrierDisplay.Text : string.Empty;
             notes = !string.IsNullOrEmpty(tb_notes.Text) ? tb_notes.Text : string.Empty;
          
             bool update = Convert.ToBoolean(Session["update"]);
@@ -250,10 +254,11 @@ namespace empinquiry
             try
             {
                
-                string sql = @"INSERT INTO [hd_empinquiry_smartphone]
+                string sql = @"INSERT INTO [hd_empinquiry_smartphone_latest]
                 (
                     employee_id
                     , employee_name
+                    , job_description
                     , order_date
                     , phone_number
                     , tier
@@ -261,13 +266,22 @@ namespace empinquiry
                     , rogers_account_created
                     , board_contribution_paid
                     , next_eligible_date
-                    , form_link
+                    , ticket_number
+                    , location_school
+                    , carrier_display_name
                     , notes
+                    , created_by
+                    , created_date
+                    , modified_by
+                    , modified_date
+                    , deleted_by
+                    , deleted_date
                 )
                 VALUES
                 (
                     @EmployeeID,
                     @EmployeeName,
+                    @JobDescription,
                     @OrderDate,
                     @PhoneNumber,
                     @Tier,
@@ -275,8 +289,17 @@ namespace empinquiry
                     @RogersAccountCreated,
                     @BoardContributionPaid,
                     @NextEligibleDate,
-                    @FormLink,
-                    @Notes
+                    @TicketNumber,
+                    @LocationSchool,
+                    @CarrierDisplayName,
+                    @Notes,
+                    @CreatedBy,
+                    SYSDATETIME(),
+                    '',
+                    '',
+                    '',
+                    ''
+
                 )";
                 using (SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings["SQLDB_HDHRP"].ConnectionString))
                 {
@@ -284,6 +307,7 @@ namespace empinquiry
                     {
                         cmd.Parameters.AddWithValue("@EmployeeID", Session["selectedEmpId"].ToString());
                         cmd.Parameters.AddWithValue("@EmployeeName", $"{Session["selectedSurname"]}, {Session["selectedFirstname"]}");
+                        cmd.Parameters.AddWithValue("@JobDescription", Session["selectedEmpJob"].ToString());
                         cmd.Parameters.AddWithValue("@OrderDate", selectedOrderDate);
                         cmd.Parameters.AddWithValue("@PhoneNumber", phoneNumber);
                         cmd.Parameters.AddWithValue("@Tier", selectedTier);
@@ -291,8 +315,11 @@ namespace empinquiry
                         cmd.Parameters.AddWithValue("@RogersAccountCreated", isRogersYesSelected);
                         cmd.Parameters.AddWithValue("@BoardContributionPaid", isBoardYesSelected);
                         cmd.Parameters.AddWithValue("@NextEligibleDate", selectedEligibleDateTime);
-                        cmd.Parameters.AddWithValue("@FormLink", ticketNumber);
+                        cmd.Parameters.AddWithValue("@TicketNumber", ticketNumber);
+                        cmd.Parameters.AddWithValue("@LocationSchool", locationSchool);
+                        cmd.Parameters.AddWithValue("@CarrierDisplayName", carrierDisplay);
                         cmd.Parameters.AddWithValue("@Notes", notes);
+                        cmd.Parameters.AddWithValue("@CreatedBy", Session["username"].ToString());
 
                         con.Open();
                         cmd.ExecuteNonQuery();
