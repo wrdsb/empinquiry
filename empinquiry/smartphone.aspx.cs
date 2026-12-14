@@ -212,7 +212,7 @@ namespace empinquiry
             try
             {
                 string sql = @"
-                                UPDATE  hd_empinquiry_smartphone
+                                UPDATE  hd_empinquiry_smartphone_latest
                                 SET     order_date = @OrderDate
                                         , phone_number = @PhoneNumber
                                         , tier = @Tier
@@ -220,7 +220,11 @@ namespace empinquiry
                                         , rogers_account_created = @RogersAccountCreated
                                         , board_contribution_paid = @BoardContributionPaid
                                         , next_eligible_date = @NextEligibleDate
-                                        , form_link = @ticketNumber
+                                        , ticket_number = @ticketNumber
+                                        , location_school = @location
+                                        , carrier_display_name = @carrier
+                                        , modified_by = @modifiedby
+                                        , modified_date = getdate()
                                         , notes = @Notes
                                 WHERE   Id = @Id";
 
@@ -237,6 +241,9 @@ namespace empinquiry
                         cmd.Parameters.AddWithValue("@BoardContributionPaid", isBoardYesSelected);
                         cmd.Parameters.AddWithValue("@NextEligibleDate", selectedEligibleDateTime);
                         cmd.Parameters.AddWithValue("@ticketNumber", ticketNumber);
+                        cmd.Parameters.AddWithValue("@location", locationSchool);
+                        cmd.Parameters.AddWithValue("@carrier", carrierDisplay);
+                        cmd.Parameters.AddWithValue("@modifiedby", Session["username"].ToString());
                         cmd.Parameters.AddWithValue("@Notes", notes);
                         cmd.Parameters.AddWithValue("@Id", hfId.Value);
 
@@ -401,7 +408,7 @@ namespace empinquiry
 
                 // Use this id to retrieve the row from the database
                 string sql = @" SELECT *
-                                FROM hd_empinquiry_smartphone
+                                FROM hd_empinquiry_smartphone_latest
                                 WHERE Id = @Id";
                 using (SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings["SQLDB_HDHRP"].ConnectionString))
                 {
@@ -427,7 +434,9 @@ namespace empinquiry
                                     tb_eligibleDate.Text =
                                         Convert.ToDateTime(reader["next_eligible_date"])
                                         .ToString("yyyy-MM-dd");
-                                    tb_ticketNumber.Text = reader["form_link"].ToString();
+                                    tb_ticketNumber.Text = reader["ticket_number"].ToString();
+                                    tb_locationSchool.Text = reader["location_school"].ToString();
+                                    tb_carrierDisplay.Text = reader["carrier_display_name"].ToString();
                                     tb_notes.Text = reader["notes"].ToString();
                                 }
                             }
