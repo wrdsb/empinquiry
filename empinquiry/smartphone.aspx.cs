@@ -155,7 +155,7 @@ namespace empinquiry
                 selectedOrderDate = parsedDate;
             }
 
-            phoneNumber = !string.IsNullOrEmpty(tb_phoneNumber.Text) ? tb_phoneNumber.Text : string.Empty;
+            phoneNumber = !string.IsNullOrEmpty(tb_phoneNumber.Text) ? new string(tb_phoneNumber.Text.Where(char.IsDigit).ToArray()) : string.Empty;
 
             selectedTier = ddl_tier.SelectedValue;
 
