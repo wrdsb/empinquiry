@@ -157,14 +157,14 @@
 
                             <asp:TableRow>
                                 <asp:TableCell>Tier</asp:TableCell>
-                                <asp:TableCell>
+<asp:TableCell>
                                     <asp:DropDownList ID="ddl_tier" runat="server" AutoPostBack="true" Width="300px" CssClass="form-control" OnSelectedIndexChanged="ddl_tier_SelectedIndexChanged">
-                                        <asp:ListItem Text="Tier1" Value="Tier1" />
-                                        <asp:ListItem Text="Tier2" Value="Tier2" />
-                                        <asp:ListItem Text="Tier3" Value="Tier3" />
-                                        <asp:ListItem Text="Tier4" Value="Tier4" />
-                                    </asp:DropDownList>
-                                </asp:TableCell>
+        <asp:ListItem Text="Tier1" Value="Tier1" />
+        <asp:ListItem Text="Tier2" Value="Tier2" />
+        <asp:ListItem Text="Tier3" Value="Tier3" />
+        <asp:ListItem Text="Tier4" Value="Tier4" />
+    </asp:DropDownList>
+</asp:TableCell>
                                 <asp:TableCell>Item</asp:TableCell>
                                 <asp:TableCell>
                                     <asp:DropDownList ID="ddl_orderedItem" runat="server" AutoPostBack="true" Width="300px" CssClass="form-control" OnSelectedIndexChanged="ddl_orderedItem_SelectedIndexChanged">
@@ -179,14 +179,14 @@
                                 <asp:TableCell>Rogers Account Created</asp:TableCell>
                                 <asp:TableCell>
                                     <asp:RadioButtonList ID="rbl_RogersYesNo" runat="server" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="custom-radio-list">
-                                        <asp:ListItem Text="Yes" Value="1"></asp:ListItem>
+                                        <asp:ListItem Text="Yes" Value="1" Selected="True"></asp:ListItem>
                                         <asp:ListItem Text="No" Value="0"></asp:ListItem>
                                     </asp:RadioButtonList>
                                 </asp:TableCell>
                                 <asp:TableCell>Board Contribution Paid</asp:TableCell>
                                 <asp:TableCell>
                                     <asp:RadioButtonList ID="rbl_BoardYesNo" runat="server" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="custom-radio-list">
-                                        <asp:ListItem Text="Yes" Value="1"></asp:ListItem>
+                                        <asp:ListItem Text="Yes" Value="1" Selected ="True"></asp:ListItem>
                                         <asp:ListItem Text="No" Value="0"></asp:ListItem>
                                     </asp:RadioButtonList>
                                 </asp:TableCell>
