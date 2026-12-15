@@ -46,6 +46,7 @@ namespace empinquiry
                 string job = Session["selectedEmpJob"].ToString();
                 lblSelectedEmployee.Text = $"EIN : {empId} | Name : {empName} | Status : {status} | Job : {job} ";
                 //lblinfo.Text = "Please fill out the form below to add a new smartphone order for the selected employee. After submitting, the order will be displayed in the grid below.";
+                tb_carrierDisplay.Text = empName;
 
                 BindGrid();
 
@@ -371,12 +372,14 @@ namespace empinquiry
             tb_eligibleDate.Text = string.Empty;
             tb_notes.Text = string.Empty;
             tb_ticketNumber.Text = string.Empty;
+            tb_locationSchool.Text = string.Empty;
+            tb_carrierDisplay.Text = $"{Session["selectedFirstname"]} {Session["selectedSurname"]}"; 
 
             ddl_tier.SelectedIndex = 0;
             ddl_orderedItem.SelectedIndex = 0;
 
-            rbl_RogersYesNo.SelectedIndex = -1;
-            rbl_BoardYesNo.SelectedIndex = -1;
+            rbl_RogersYesNo.SelectedIndex = 0;
+            rbl_BoardYesNo.SelectedIndex = 0;
 
             Session["update"] = false;
             btn_Add.Text = "Add Smartphone Order";
