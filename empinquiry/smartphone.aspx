@@ -110,7 +110,7 @@
                         Font-Bold="true">                       
                     </asp:Label>
                 </div>
-               <%-- <br />--%>
+                <%-- <br />--%>
                 <%--<div class="announcement">
                     <asp:Label ID="lblinfo"
                         runat="server"
@@ -135,9 +135,9 @@
 
 
                             <asp:TableRow>
-                                <asp:TableCell Width="200px">Order Date  </asp:TableCell>
+                                <asp:TableCell>Order Date  </asp:TableCell>
                                 <asp:TableCell>
-                                    <asp:TextBox ID="tb_orderDate" Width="300px" runat="server" ClientIDMode="Static" CssClass="form-control" onchange="setEligibleDate();"></asp:TextBox>
+                                    <asp:TextBox ID="tb_orderDate" Width="170px" runat="server" ClientIDMode="Static" CssClass="form-control" onchange="setEligibleDate();"></asp:TextBox>
                                     <!-- JavaScript -->
                                     <script type="text/javascript">
                                         $(function () {
@@ -147,35 +147,31 @@
                                         });
                                     </script>
                                 </asp:TableCell>
-                                <asp:TableCell Width="200px">Phone Number</asp:TableCell>
+                                <asp:TableCell>Phone Number</asp:TableCell>
                                 <asp:TableCell>
-                                    <asp:TextBox ID="tb_phoneNumber" runat="server" Width="300px" TextMode="Number" CssClass="form-control" ClientIDMode="Static"></asp:TextBox>
+                                    <asp:TextBox ID="tb_phoneNumber" runat="server" Width="170px" TextMode="Number" CssClass="form-control" ClientIDMode="Static"></asp:TextBox>
                                 </asp:TableCell>
-
+                                <asp:TableCell>Tier</asp:TableCell>
+                                <asp:TableCell>
+                                    <asp:DropDownList ID="ddl_tier" runat="server" AutoPostBack="true" Width="170px" CssClass="form-control" OnSelectedIndexChanged="ddl_tier_SelectedIndexChanged">
+                                        <asp:ListItem Text="Tier1" Value="Tier1" />
+                                        <asp:ListItem Text="Tier2" Value="Tier2" />
+                                        <asp:ListItem Text="Tier3" Value="Tier3" />
+                                        <asp:ListItem Text="Tier4" Value="Tier4" />
+                                    </asp:DropDownList>
+                                </asp:TableCell>
                             </asp:TableRow>
 
 
                             <asp:TableRow>
-                                <asp:TableCell>Tier</asp:TableCell>
-<asp:TableCell>
-                                    <asp:DropDownList ID="ddl_tier" runat="server" AutoPostBack="true" Width="300px" CssClass="form-control" OnSelectedIndexChanged="ddl_tier_SelectedIndexChanged">
-        <asp:ListItem Text="Tier1" Value="Tier1" />
-        <asp:ListItem Text="Tier2" Value="Tier2" />
-        <asp:ListItem Text="Tier3" Value="Tier3" />
-        <asp:ListItem Text="Tier4" Value="Tier4" />
-    </asp:DropDownList>
-</asp:TableCell>
                                 <asp:TableCell>Item</asp:TableCell>
                                 <asp:TableCell>
-                                    <asp:DropDownList ID="ddl_orderedItem" runat="server" AutoPostBack="true" Width="300px" CssClass="form-control" OnSelectedIndexChanged="ddl_orderedItem_SelectedIndexChanged">
+                                    <asp:DropDownList ID="ddl_orderedItem" runat="server" AutoPostBack="true" Width="170px" CssClass="form-control" OnSelectedIndexChanged="ddl_orderedItem_SelectedIndexChanged">
                                         <asp:ListItem Text="SIM" Value="SIM" />
                                         <asp:ListItem Text="Phone" Value="Phone" />
                                         <asp:ListItem Text="Reimbursement" Value="Reimbursement" />
                                     </asp:DropDownList>
                                 </asp:TableCell>
-
-                            </asp:TableRow>
-                            <asp:TableRow>
                                 <asp:TableCell>Rogers Account Created</asp:TableCell>
                                 <asp:TableCell>
                                     <asp:RadioButtonList ID="rbl_RogersYesNo" runat="server" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="custom-radio-list">
@@ -186,17 +182,16 @@
                                 <asp:TableCell>Board Contribution Paid</asp:TableCell>
                                 <asp:TableCell>
                                     <asp:RadioButtonList ID="rbl_BoardYesNo" runat="server" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="custom-radio-list">
-                                        <asp:ListItem Text="Yes" Value="1" Selected ="True"></asp:ListItem>
+                                        <asp:ListItem Text="Yes" Value="1" Selected="True"></asp:ListItem>
                                         <asp:ListItem Text="No" Value="0"></asp:ListItem>
                                     </asp:RadioButtonList>
                                 </asp:TableCell>
                             </asp:TableRow>
 
-
                             <asp:TableRow>
                                 <asp:TableCell>Next Eligible Date</asp:TableCell>
                                 <asp:TableCell>
-                                    <asp:TextBox ID="tb_eligibleDate" Width="300px" runat="server" ClientIDMode="Static" CssClass="form-control"></asp:TextBox>
+                                    <asp:TextBox ID="tb_eligibleDate" Width="170px" runat="server" ClientIDMode="Static" CssClass="form-control"></asp:TextBox>
                                     <script type="text/javascript">
                                         $(function () {
                                             $("#tb_eligibleDate").datepicker({
@@ -207,7 +202,7 @@
                                 </asp:TableCell>
                                 <asp:TableCell>Ticket #</asp:TableCell>
                                 <asp:TableCell>
-                                    <asp:TextBox ID="tb_ticketNumber" Width="300px" runat="server" ClientIDMode="Static" CssClass="form-control"></asp:TextBox>
+                                    <asp:TextBox ID="tb_ticketNumber" Width="170px" runat="server" ClientIDMode="Static" CssClass="form-control"></asp:TextBox>
                                     <%--<asp:HyperLink
                                         ID="lnkGoogleFolder"
                                         runat="server"
@@ -215,20 +210,17 @@
                                         Target="_blank" NavigateUrl="https://drive.google.com/drive/folders/1b0ClP5MY2XEAMFTpOo46LTmtORJ4UXak">
                                     </asp:HyperLink>--%>
                                 </asp:TableCell>
-
-                            </asp:TableRow>
-                            <asp:TableRow>
-                                <asp:TableCell Width="200px">Location/School  </asp:TableCell>
+                                <asp:TableCell>Location/School  </asp:TableCell>
                                 <asp:TableCell>
-                                    <asp:TextBox ID="tb_locationSchool" Width="300px" runat="server" ClientIDMode="Static" CssClass="form-control" ></asp:TextBox>
+                                    <asp:TextBox ID="tb_locationSchool" Width="170px" runat="server" ClientIDMode="Static" CssClass="form-control"></asp:TextBox>
                                 </asp:TableCell>
-                                <asp:TableCell Width="200px">Carrier Display Name</asp:TableCell>
-                                <asp:TableCell>
-                                    <asp:TextBox ID="tb_carrierDisplay" runat="server" Width="300px" CssClass="form-control" ClientIDMode="Static"></asp:TextBox>
-                                </asp:TableCell>
-
                             </asp:TableRow>
+
                             <asp:TableRow>
+                                <asp:TableCell>Carrier Display Name</asp:TableCell>
+                                <asp:TableCell>
+                                    <asp:TextBox ID="tb_carrierDisplay" runat="server" Width="170px" CssClass="form-control" ClientIDMode="Static"></asp:TextBox>
+                                </asp:TableCell>
                                 <asp:TableCell>Notes</asp:TableCell>
                                 <asp:TableCell ColumnSpan="3">
                                     <asp:TextBox ID="tb_notes" runat="server" CssClass="form-control" TextMode="MultiLine"
@@ -236,6 +228,7 @@
                                     </asp:TextBox>
                                 </asp:TableCell>
                             </asp:TableRow>
+
 
                             <asp:TableRow>
                                 <asp:TableCell>
@@ -255,7 +248,7 @@
                         </asp:Table>
 
                     </asp:Panel>
-                 <%--   <br />--%>
+                    <%--   <br />--%>
                 </fieldset>
                 <%-- <div class="announcement">
                     <asp:Label ID="lbllist"
@@ -303,7 +296,7 @@
                         </Columns>
                     </asp:GridView>
                     <asp:HiddenField ID="hfId" runat="server" />
-                   <%-- <br />--%>
+                    <%-- <br />--%>
                 </fieldset>
             </div>
         </div>
