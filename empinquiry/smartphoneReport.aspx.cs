@@ -73,7 +73,7 @@ namespace empinquiry
                                             , FORMAT(next_eligible_date, 'yyyy-MM-dd')  AS EligibleDate
                                             , notes                                     AS Notes
                                             , Id
-                                    FROM    [hd_empinquiry_smartphone] WHERE ";
+                                    FROM    [hd_empinquiry_smartphone_latest] WHERE ";
 
                     if (dateType == "ORDER_DATE" && !string.IsNullOrEmpty(tb_fromDate.Text))
                         sql += " order_date BETWEEN @fromDate and @toDate AND ";
@@ -95,7 +95,7 @@ namespace empinquiry
                     if (!string.IsNullOrEmpty(selectedBoard))
                         sql += " board_contribution_paid = @board_contribution_paid AND ";
 
-                    sql += " created_date <= getdate() ORDER BY 1";
+                    sql += " created_date <= getdate() AND deleted_by = ''  ORDER BY 1";
 
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))

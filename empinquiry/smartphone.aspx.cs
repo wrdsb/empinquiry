@@ -93,6 +93,7 @@ namespace empinquiry
                                                 , Id
                                     FROM        [hd_empinquiry_smartphone_latest]
                                     WHERE       employee_id = @EmployeeID 
+                                    AND         deleted_by = ''
                                     ORDER BY    Id DESC";
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
@@ -458,7 +459,7 @@ namespace empinquiry
 
         }
 
-        protected void btnDelete_Click(object sender, EventArgs e)
+        protected void btnDelete_Click(object sender, EventArgs e) // Soft Delete
         {
             LinkButton btn = (LinkButton)sender;
             int rowIndex = Convert.ToInt32(btn.CommandArgument);
@@ -468,11 +469,15 @@ namespace empinquiry
                 int id = Convert.ToInt32(
                     smartphoneOrdersGrid.DataKeys[rowIndex].Value);
 
-                string sql = @"DELETE FROM hd_empinquiry_smartphone WHERE Id = @Id";
+                string sql = @" UPDATE  hd_empinquiry_smartphone_latest 
+                                SET     deleted_by = @deletedby
+                                        , deleted_date = getdate()
+                                WHERE   Id = @Id";
                 using (SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings["SQLDB_HDHRP"].ConnectionString))
                 {
                     using (SqlCommand cmd = new SqlCommand(sql, con))
-                    {                       
+                    {
+                        cmd.Parameters.AddWithValue("@deletedby", Session["username"].ToString());
                         cmd.Parameters.AddWithValue("@Id", id);
                         con.Open();
                         cmd.ExecuteNonQuery();
