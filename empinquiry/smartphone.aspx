@@ -248,7 +248,7 @@
                         </asp:Table>
 
                     </asp:Panel>
-                    <%--   <br />--%>
+                    <br />
                 </fieldset>
                 <%-- <div class="announcement">
                     <asp:Label ID="lbllist"
@@ -296,7 +296,7 @@
                         </Columns>
                     </asp:GridView>
                     <asp:HiddenField ID="hfId" runat="server" />
-                    <%-- <br />--%>
+                    <br />
                 </fieldset>
             </div>
         </div>
