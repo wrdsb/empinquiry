@@ -31,6 +31,19 @@
         });
 
     </script>
+    <style>
+        .compact-grid th,
+        .compact-grid td {
+            font-size: 12.5px; /* Adjust to 11px or 12.5px as needed */
+            padding: 6px 8px; /* Optional: slightly tighter cell padding to match smaller text */
+            vertical-align: middle;
+        }
+
+        /* Keep the muted Added/Modified text slightly smaller than the main row text */
+        .compact-grid .small {
+            font-size: 11.5px;
+        }
+    </style>
 
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -39,7 +52,7 @@
             <div class="col-md-12">
                 <asp:Panel ID="pnlDateRange" runat="server" GroupingText="Filter By Date Range">
                     <!-- Place your web controls inside here -->
-                    <asp:Table runat="server">
+                    <asp:Table runat="server" CssClass="compact-grid">
                         <asp:TableRow>
                             <asp:TableCell>
                                 <asp:Label runat="server">Date Type</asp:Label>
@@ -61,7 +74,7 @@
                 </asp:Panel>
 
                 <asp:Panel ID="panelsmart" runat="server" GroupingText="Other Filters" DefaultButton="btn_View">
-                    <asp:Table runat="server">
+                    <asp:Table runat="server" CssClass="compact-grid">
                         <asp:TableRow>
                             <asp:TableCell>
                                 Phone Number                      
@@ -108,16 +121,16 @@
 
                 <asp:Button ID="btn_Clear" runat="server" CssClass="btn btn-primary" Text="Clear" OnClick="btn_Clear_Click" />
                 <asp:Button ID="btn_View" runat="server" CssClass="btn btn-primary" Text="View" OnClick="btnView_Click" />
-                 <asp:Button ID="btn_GenerateCSV" runat="server" CssClass="btn btn-primary" Text="Generate CSV File" OnClick="btn_GenerateCSV_Click" />
+                <asp:Button ID="btn_GenerateCSV" runat="server" CssClass="btn btn-primary" Text="Generate CSV File" OnClick="btn_GenerateCSV_Click" />
 
 
 
 
 
                 <!-- For Grid -->
-                <asp:GridView ID="smartphoneOrdersGrid" runat="server" DataKeyNames="Id" AutoGenerateColumns="False" CssClass="table-responsive table-bordered">
+                <asp:GridView ID="smartphoneOrdersGrid" runat="server" DataKeyNames="Id" AutoGenerateColumns="False" CssClass="table-responsive table-bordered compact-grid">
                     <Columns>
-                        <asp:BoundField DataField="EmpId" HeaderText="EmpId" />
+                        <asp:BoundField DataField="EmpId" HeaderText="Emp ID" />
                         <asp:BoundField DataField="Name" HeaderText="Name" />
                         <asp:BoundField DataField="Phone" HeaderText="Phone #" />
                         <asp:BoundField DataField="Tier" HeaderText="Tier" />

@@ -98,7 +98,7 @@ namespace empinquiry
                     if (!string.IsNullOrEmpty(selectedBoard))
                         sql += " board_contribution_paid = @board_contribution_paid AND ";
 
-                    sql += " created_date <= getdate() AND deleted_by = ''  ORDER BY 1";
+                    sql += " created_date <= getdate() AND deleted_by = ''  ORDER BY 1, Id DESC";
 
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
@@ -266,7 +266,7 @@ namespace empinquiry
                 foreach (DataRow row in dt.Rows)
                 {
                     Response.Write(
-                        row["EmpId"] + "," +
+                        row["Emp ID"] + "," +
                         EscapeCsvValue(row["Name"].ToString()) + "," +
                         row["Phone"] + "," +
                         row["Tier"] + "," +
