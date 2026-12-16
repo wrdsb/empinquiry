@@ -9,7 +9,6 @@ using System.Web;
 using System.Web.Security;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using System.Windows.Forms;
 
 namespace empinquiry
 {
@@ -134,6 +133,11 @@ namespace empinquiry
             }
             catch (Exception ex)
             {
+                Loggers.Log("Error occurred  " + Session["username"] + " . Error: " + ex.Message);
+                Loggers.Log("Stack Trace: " + ex.StackTrace);
+                Loggers.Log("Inner Exception: " + (ex.InnerException != null ? ex.InnerException.Message : "N/A"));
+                Loggers.Log("Source: " + ex.Source);
+                ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('An error occurred while loading parameters. Please try again later.');", true);
             }
             return dt;
 
@@ -285,6 +289,11 @@ namespace empinquiry
             }
             catch (Exception ex)
             {
+                Loggers.Log("Error occurred  " + Session["username"] + " . Error: " + ex.Message);
+                Loggers.Log("Stack Trace: " + ex.StackTrace);
+                Loggers.Log("Inner Exception: " + (ex.InnerException != null ? ex.InnerException.Message : "N/A"));
+                Loggers.Log("Source: " + ex.Source);
+                ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('An error occurred while loading parameters. Please try again later.');", true);
             }
         }
         private string EscapeCsvValue(string value)

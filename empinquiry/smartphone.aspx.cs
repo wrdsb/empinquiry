@@ -10,7 +10,6 @@ using System.Web;
 using System.Web.Security;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using System.Windows.Forms;
 
 namespace empinquiry
 {
@@ -110,6 +109,11 @@ namespace empinquiry
             }
             catch (Exception ex)
             {
+                Loggers.Log("Error occurred  " + Session["username"] + " . Error: " + ex.Message);
+                Loggers.Log("Stack Trace: " + ex.StackTrace);
+                Loggers.Log("Inner Exception: " + (ex.InnerException != null ? ex.InnerException.Message : "N/A"));
+                Loggers.Log("Source: " + ex.Source);
+                ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('An error occurred while loading parameters. Please try again later.');", true);
             }
 
             smartphoneOrdersGrid.DataSource = dt;
@@ -257,7 +261,14 @@ namespace empinquiry
                     }
                 }
             }
-            catch (Exception e) { }
+            catch (Exception e) 
+            {
+                Loggers.Log("Error occurred  " + Session["username"] + " . Error: " + e.Message);
+                Loggers.Log("Stack Trace: " + e.StackTrace);
+                Loggers.Log("Inner Exception: " + (e.InnerException != null ? e.InnerException.Message : "N/A"));
+                Loggers.Log("Source: " + e.Source);
+                ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('An error occurred while loading parameters. Please try again later.');", true);
+            }
         }
 
         bool SaveRecords()
@@ -457,7 +468,11 @@ namespace empinquiry
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                Loggers.Log("Error occurred  " + Session["username"] + " . Error: " + ex.Message);
+                Loggers.Log("Stack Trace: " + ex.StackTrace);
+                Loggers.Log("Inner Exception: " + (ex.InnerException != null ? ex.InnerException.Message : "N/A"));
+                Loggers.Log("Source: " + ex.Source);
+                ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('An error occurred while loading parameters. Please try again later.');", true);
             }
 
         }
@@ -491,7 +506,14 @@ namespace empinquiry
                 hideLabel();
                 
             }
-            catch (Exception ex) { }
+            catch (Exception ex) 
+            {
+                Loggers.Log("Error occurred  " + Session["username"] + " . Error: " + ex.Message);
+                Loggers.Log("Stack Trace: " + ex.StackTrace);
+                Loggers.Log("Inner Exception: " + (ex.InnerException != null ? ex.InnerException.Message : "N/A"));
+                Loggers.Log("Source: " + ex.Source);
+                ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('An error occurred while loading parameters. Please try again later.');", true);
+            }
         }
 
         protected void btn_Clear_Click(object sender, EventArgs e)
