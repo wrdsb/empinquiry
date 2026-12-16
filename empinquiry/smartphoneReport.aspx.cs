@@ -266,16 +266,16 @@ namespace empinquiry
                 foreach (DataRow row in dt.Rows)
                 {
                     Response.Write(
-                        row["Emp ID"] + "," +
+                        row["EmpId"] + "," +
                         EscapeCsvValue(row["Name"].ToString()) + "," +
                         row["Phone"] + "," +
                         row["Tier"] + "," +
                         row["Item"] + "," +
                         row["Rogers"] + "," +
                         row["BoardPaid"] + "," +
-                        row["Ticket"]+"," +
-                        row["Location"]+","+
-                        row["Carrier"]+"," +
+                        EscapeCsvValue(row["Ticket"].ToString())+"," +
+                        EscapeCsvValue(row["Location"].ToString())+","+
+                        EscapeCsvValue(row["Carrier"].ToString()) +"," +
                         row["OrderDate"] + "," +
                         row["EligibleDate"]);
 
