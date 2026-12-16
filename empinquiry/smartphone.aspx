@@ -135,7 +135,7 @@
 
 
                             <asp:TableRow>
-                                <asp:TableCell>Order Date  </asp:TableCell>
+                                <asp:TableCell>Order/Assignment Date  </asp:TableCell>
                                 <asp:TableCell>
                                     <asp:TextBox ID="tb_orderDate" Width="170px" runat="server" ClientIDMode="Static" CssClass="form-control" onchange="setEligibleDate();"></asp:TextBox>
                                     <!-- JavaScript -->
