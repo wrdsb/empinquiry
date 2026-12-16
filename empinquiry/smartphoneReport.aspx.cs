@@ -71,6 +71,9 @@ namespace empinquiry
                                                 ELSE 'No'
                                               END                                       AS BoardPaid
                                             , FORMAT(next_eligible_date, 'yyyy-MM-dd')  AS EligibleDate
+                                            , ticket_number                             AS Ticket
+                                            , location_school                           AS Location
+                                            , carrier_display_name                      AS Carrier
                                             , notes                                     AS Notes
                                             , Id
                                     FROM    [hd_empinquiry_smartphone_latest] WHERE ";
@@ -256,7 +259,7 @@ namespace empinquiry
                     "attachment;filename=SmartphoneReport.csv");
 
                 Response.ContentType = "text/csv";
-                Response.Write("Employee ID,Employee Name,Phone Number,Tier,Ordered Item,Rogers Account,Board Paid,Order Date,Eligibility Date");
+                Response.Write("Employee ID,Employee Name,Phone Number,Tier,Item,Rogers Account,Board Paid,Ticket #,Location,Carrier,Order Date,Eligibility Date");
                 Response.Write(Environment.NewLine);
 
                 fillDataTable();
@@ -270,6 +273,9 @@ namespace empinquiry
                         row["Item"] + "," +
                         row["Rogers"] + "," +
                         row["BoardPaid"] + "," +
+                        row["Ticket"]+"," +
+                        row["Location"]+","+
+                        row["Carrier"]+"," +
                         row["OrderDate"] + "," +
                         row["EligibleDate"]);
 

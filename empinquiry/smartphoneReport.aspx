@@ -44,7 +44,7 @@
                             <asp:TableCell>
                                 <asp:Label runat="server">Date Type</asp:Label>
                                 <asp:DropDownList ID="ddl_DateType" Width="150px" runat="server" CssClass="form-control">
-                                    <asp:ListItem Text="Order Date" Value="ORDER_DATE"></asp:ListItem>
+                                    <asp:ListItem Text="Order/Assignment Date" Value="ORDER_DATE"></asp:ListItem>
                                     <asp:ListItem Text="Eligibility Date" Value="ELIGIBLE_DATE"></asp:ListItem>
                                 </asp:DropDownList>
                             </asp:TableCell>
@@ -78,11 +78,12 @@
                                 </asp:DropDownList>
                             </asp:TableCell>
                             <asp:TableCell>
-                                Ordered Item
+                                Item
                                  <asp:DropDownList ID="ddl_orderedItem" runat="server" AutoPostBack="true" Width="150px" CssClass="form-control" OnSelectedIndexChanged="ddl_orderedItem_SelectedIndexChanged">
                                      <asp:ListItem Text="" Value="" Selected="true"></asp:ListItem>
                                      <asp:ListItem Text="SIM" Value="SIM" />
                                      <asp:ListItem Text="Phone" Value="Phone" />
+                                     <asp:ListItem Text="Reimbursement" Value="Reimbursement" />
                                  </asp:DropDownList>
                             </asp:TableCell>
                             <asp:TableCell>
@@ -123,6 +124,9 @@
                         <asp:BoundField DataField="Item" HeaderText="Item" />
                         <asp:BoundField DataField="Rogers" HeaderText="Rogers" />
                         <asp:BoundField DataField="BoardPaid" HeaderText="Board Paid" />
+                        <asp:BoundField DataField="Ticket" HeaderText="Ticket #" />
+                        <asp:BoundField DataField="Location" HeaderText="Location" />
+                        <asp:BoundField DataField="Carrier" HeaderText="Carrier" />
                         <asp:BoundField DataField="OrderDate" HeaderText="Order Date" DataFormatString="{0:MM/dd/yyyy}" />
                         <asp:BoundField DataField="EligibleDate" HeaderText="Eligible Date" DataFormatString="{0:MM/dd/yyyy}" />
                     </Columns>
