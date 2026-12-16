@@ -56,7 +56,7 @@
                         <asp:TableRow>
                             <asp:TableCell>
                                 <asp:Label runat="server">Date Type</asp:Label>
-                                <asp:DropDownList ID="ddl_DateType" Width="150px" runat="server" CssClass="form-control">
+                                <asp:DropDownList ID="ddl_DateType" Width="200px" runat="server" CssClass="form-control">
                                     <asp:ListItem Text="Order/Assignment Date" Value="ORDER_DATE"></asp:ListItem>
                                     <asp:ListItem Text="Eligibility Date" Value="ELIGIBLE_DATE"></asp:ListItem>
                                 </asp:DropDownList>
