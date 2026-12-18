@@ -140,8 +140,14 @@
                         <asp:BoundField DataField="Ticket" HeaderText="Ticket #" />
                         <asp:BoundField DataField="Location" HeaderText="Location" />
                         <asp:BoundField DataField="Carrier" HeaderText="Carrier" />
-                        <asp:BoundField DataField="OrderDate" HeaderText="Order Date" DataFormatString="{0:MM/dd/yyyy}" />
-                        <asp:BoundField DataField="EligibleDate" HeaderText="Eligible Date" DataFormatString="{0:MM/dd/yyyy}" />
+                        <asp:BoundField DataField="OrderDate" HeaderText="Order Date" DataFormatString="{0:MM/dd/yyyy}" >
+                            <HeaderStyle Wrap="False" CssClass="col-date-nowrap" />
+                            <ItemStyle Wrap="False" CssClass="col-date-nowrap" />
+                        </asp:BoundField>
+                        <asp:BoundField DataField="EligibleDate" HeaderText="Eligible Date" DataFormatString="{0:MM/dd/yyyy}" >
+                            <HeaderStyle Wrap="False" CssClass="col-date-nowrap" />
+                            <ItemStyle Wrap="False" CssClass="col-date-nowrap" />
+                        </asp:BoundField>
                     </Columns>
                 </asp:GridView>
 
