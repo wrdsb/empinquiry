@@ -276,8 +276,8 @@
                                 <ItemStyle Wrap="False" CssClass="col-date-nowrap" />
                             </asp:BoundField>
                             <asp:BoundField DataField="Ticket" HeaderText="Ticket #" />
-                            <asp:BoundField DataField="Loc" HeaderText="Location" />
-                            <asp:BoundField DataField="Carrier" HeaderText="Carrier" />
+                            <asp:BoundField DataField="Loc" HeaderText="Location/School" />
+                            <asp:BoundField DataField="Carrier" HeaderText="Carrier Display Name" />
                             <asp:BoundField DataField="Notes" HeaderText="Notes" />
 
                             <asp:TemplateField HeaderText="Actions">

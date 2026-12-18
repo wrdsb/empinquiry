@@ -138,8 +138,8 @@
                         <asp:BoundField DataField="Rogers" HeaderText="Rogers" />
                         <asp:BoundField DataField="BoardPaid" HeaderText="Board Paid" />
                         <asp:BoundField DataField="Ticket" HeaderText="Ticket #" />
-                        <asp:BoundField DataField="Location" HeaderText="Location" />
-                        <asp:BoundField DataField="Carrier" HeaderText="Carrier" />
+                        <asp:BoundField DataField="Location" HeaderText="Location/School" />
+                        <asp:BoundField DataField="Carrier" HeaderText="Carrier Display Name" />
                         <asp:BoundField DataField="OrderDate" HeaderText="Order Date" DataFormatString="{0:MM/dd/yyyy}" >
                             <HeaderStyle Wrap="False" CssClass="col-date-nowrap" />
                             <ItemStyle Wrap="False" CssClass="col-date-nowrap" />
