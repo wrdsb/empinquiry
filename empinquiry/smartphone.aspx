@@ -262,13 +262,19 @@
                     <legend>Smartphone Order Details</legend>
                     <asp:GridView ID="smartphoneOrdersGrid" runat="server" DataKeyNames="Id" AutoGenerateColumns="False" CssClass="table-responsive table-bordered compact-grid">
                         <Columns>
-                            <asp:BoundField DataField="OrderDate" HeaderText="Order/Assignment Date" DataFormatString="{0:MM/dd/yyyy}" />
+                            <asp:BoundField DataField="OrderDate" HeaderText="Order/Assignment Date" DataFormatString="{0:MM/dd/yyyy}" >
+                                <HeaderStyle Wrap="False" CssClass="col-date-nowrap" />
+                                <ItemStyle Wrap="False" CssClass="col-date-nowrap" />
+                            </asp:BoundField>
                             <asp:BoundField DataField="Phone" HeaderText="Phone #" />
                             <asp:BoundField DataField="Tier" HeaderText="Tier" />
                             <asp:BoundField DataField="Item" HeaderText="Item" />
                             <asp:BoundField DataField="Rogers" HeaderText="Rogers" />
                             <asp:BoundField DataField="BoardPaid" HeaderText="Board Paid" />
-                            <asp:BoundField DataField="EligibleDate" HeaderText="Eligible Date" DataFormatString="{0:MM/dd/yyyy}" />
+                            <asp:BoundField DataField="EligibleDate" HeaderText="Eligible Date" DataFormatString="{0:MM/dd/yyyy}" >
+                                <HeaderStyle Wrap="False" CssClass="col-date-nowrap" />
+                                <ItemStyle Wrap="False" CssClass="col-date-nowrap" />
+                            </asp:BoundField>
                             <asp:BoundField DataField="Ticket" HeaderText="Ticket #" />
                             <asp:BoundField DataField="Loc" HeaderText="Location" />
                             <asp:BoundField DataField="Carrier" HeaderText="Carrier" />
