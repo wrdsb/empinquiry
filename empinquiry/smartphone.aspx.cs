@@ -43,7 +43,7 @@ namespace empinquiry
                 string empName = $"{Session["selectedFirstname"]} {Session["selectedSurname"]}";
                 string status = Session["selectedEmpStatus"].ToString();
                 string job = Session["selectedEmpJob"].ToString();
-                lblSelectedEmployee.Text = $"Emp ID: {empId} | Name: {empName} | Status: {status} | Job: {job} ";
+                lblSelectedEmployee.Text = $"Selected Employee ID: {empId} | Name: {empName} | Status: {status} | Job: {job} ";
                 //lblinfo.Text = "Please fill out the form below to add a new smartphone order for the selected employee. After submitting, the order will be displayed in the grid below.";
                 tb_carrierDisplay.Text = empName;
 
