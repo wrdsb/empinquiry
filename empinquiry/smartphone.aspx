@@ -52,17 +52,23 @@
             display: flex;
         }
 
-            /* Style the labels (the text next to buttons) */
+            /* Align and clean up the label text */
             .custom-radio-list label {
-                margin-left: 5px;
+                margin-left: 4px;
+                margin-right: 14px;
+                margin-bottom: 0; /* Overrides Bootstrap's default bottom margin */
+                vertical-align: middle;
                 cursor: pointer;
                 color: #333;
+                line-height: 1;
             }
 
-            /* Style the radio input itself */
+            /* Align and Style the radio input itself */
             .custom-radio-list input[type="radio"] {
                 cursor: pointer;
                 transform: scale(1.2); /* Make buttons slightly larger */
+                vertical-align: middle;
+                margin-top: 0;
             }
 
             /* Hover effect on the labels */
